@@ -9,6 +9,60 @@ Spēle **Snake Deluxe** ir 2D vienas spēlētāja arkādes spēle, kuras autors 
 Spēles žanrs ir klasiskā 2D arkāde ar darbības un ātras reakcijas elementiem. Spēlētājs vada zaļu čūsku ierobežotā taisnstūra laukumā, un tā mērķis ir savākt pēc iespējas vairāk barības objektu, lai paaugstinātu rezultātu. Paredzētā auditorija ir ikviens spēlētājs, kurš iecienījis retro stila spēles ar vienkāršiem noteikumiem un izaicinošu vadību.
 
 Ekrānuzņēmuma un izstrādes plānā tiek saglabātas oriģinālās *Snake* mehānikas (nepārtraukta kustība, augļu ēšana, ķermeņa pagarināšanās un sadursmju risks), bet spēles loģika tiek paplašināta ar divu veidu augļiem (parastajiem sarkanajiem āboliem un bonusa dzeltenajiem bumbieriem) un papildu šķēršļiem — bumbām ar daktu.
-![image]<img width="1153" height="645" alt="Ekrānuzņēmums 2026-11-30 102850" src="https://github.com/user-attachments/assets/9edb5c63-9b5a-4de0-98eb-fc1cdb2402ec" />
 
-## 
+## B. Mērķis, noteikumi un spēles cikls
+- **Spēles mērķis:** Iegūt pēc iespējas augstāku punktu skaitu (`SCORE`), ēdot sarkanos ābolus un dzeltenos bonusa bumbierus.
+- **Punktu ieguve:** 
+  - Katrs apēstais sarkanais ābols dod **+10 punktus** un pagarina čūskas ķermeni par 1 posmu.
+  - Katrs apēstais dzeltenais bumbieris dod **+25 punktus** (parādās uz laiku vai nejaušā vietā).
+- **Uzvara un zaudējums:** 
+  - Uzvara tiek sasniegta, sasniedzot 500 punktu robežu vai pilnībā aizpildot spēles laukumu.
+  - Zaudējums (*Game Over*) iestājas, ja čūskas galva ietriecas spēles laukuma rāmī (sienā), ietriecas savā ķermenī vai uzskrien uz bumbas.
+- **Jauns mēģinājums:** Pēc spēles beigām, nospiežot taustiņu `R`, spēle tiek restartēta ar sākuma parametriem.
+### Tipisks spēlēšanas cikls:
+1. Spēlētājs nospiež `ENTER` vai `W/A/S/D`, lai sāktu kustību no sākuma stāvokļa.
+2. Čūska nepārtraukti pārvietojas izvēlētajā virzienā, spēlētājam mainot virzienus ar taustiņiem.
+3. Čūska apēd sarkano ābolu vai dzelteno bumbieri, palielinot rezultātu `SCORE` un pagarinot ķermeni.
+4. Laukumā parādās jauni šķēršļi (bumbas) un augļi, palielinot grūtības pakāpi.
+5. Čūska ietriecas sienā, savā ķermenī vai bumbā, izsaucot *Game Over* ekrānu ar iespēju nospiest `R` un sākt jaunu mēģinājumu.
+
+## C. Vadība
+
+| Darbība | Taustiņš | Rezultāts |
+| :--- | :--- | :--- |
+| Kustība uz augšu | `W` / `Up Arrow` | Čūskas galvas virziens tiek mainīts uz augšu |
+| Kustība uz leju | `S` / `Down Arrow` | Čūskas galvas virziens tiek mainīts uz leju |
+| Kustība pa kreisi | `A` / `Left Arrow` | Čūskas galvas virziens tiek mainīts pa kreisi |
+| Kustība pa labi | `D` / `Right Arrow` | Čūskas galvas virziens tiek mainīts pa labi |
+| Spēles atsākšana | `R` | Atiestata punktus un sāk jaunu spēli |
+| Spēles pauze | `P` | Aptur vai atsāk spēles ciklu |
+
+## D. Spēles objekti un mehānikas
+
+### Spēles objekti:
+
+| Objekts | Uzdevums | Uzvedība / Mijiedarbība |
+| :--- | :--- | :--- |
+| **Čūska** | Vadāmais tēls | Nepārtraukti pārvietojas uz priekšu; pagarinās par 1 posmu, kad apēd sarkano ābolu |
+| **Sarkanais ābols** | Pamata barība | Ģenerējas nejaušā brīvā vietā; dod +10 punktus un palielina čūskas garumu |
+| **Dzeltenais bumbieris** | Bonusa barība | Objekts ar paaugstinātu vērtību; dod +25 punktus |
+| **Bumba** | Bīstams šķērslis | Objekts ar daktu; pieskaroties izraisa sadursmi un tūlītēju *Game Over* |
+
+### Galvenās mehānikas:
+- **Čūskas augšanas mehānika:** Katra apēstā pamata barība pievieno jaunus koordinātu punktus čūskas astes galā.
+- **Dinamiskā sadursmju detekcija (Collision Detection):** Koordinātu sakritības pārbaude starp čūskas galvu un objektiem vai laukuma robežām.
+- **Nejauša objektu ģenerēšana:** Barības un bumbu koordinātu `(x, y)` aprēķins uz spēles režģa.
+- **Rezultāta uzskaite (`SCORE`):** Dinamiska punktu skaita atjaunošana augšējā panelī.
+
+## E. Spēles ekrāna makets
+
+Paredzamais spēles vizuālais izskats ir saglabāts repozitorijā un attēlots zemāk:
+
+![image](snake.png)
+
+### Maketa elementu skaidrojums:
+- **Augšējais panelis:** Satur teksta elementu `SCORE: 125`, kurā tiek parādīts pašreizējais spēlētāja rezultāts.
+- **Spēles laukums:** Ar melnu rāmi ierobežots taisnstūra laukums.
+- **Zaļā čūska:** Izliekta līnija ar acīm pie galvas posma, kas attēlo spēlētāja tēlu.
+- **Augļi:** Sarkanais ābols un dzeltenie bumbieri nejaušās laukuma vietās.
+- **Bumbas:** Melni apļi ar sarkanu/dzeltenu daktu, kas kalpo kā šķēršļi.
