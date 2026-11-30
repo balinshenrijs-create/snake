@@ -120,4 +120,4 @@ if (checkCollisionWithFood()) {
 ## I. Avoti
 - [Snake (Wikipedia)](https://en.wikipedia.org/wiki/Snake_(video_game_genre))
 - [GeeksforGeeks — README.md](https://www.geeksforgeeks.org/git/what-is-readme-md-file/)
-- Makets: [`images/skice.png`](skice.png)
+- Makets: [`images/skice.png`](snake.png)
