@@ -66,3 +66,58 @@ Paredzamais spēles vizuālais izskats ir saglabāts repozitorijā un attēlots 
 - **Zaļā čūska:** Izliekta līnija ar acīm pie galvas posma, kas attēlo spēlētāja tēlu.
 - **Augļi:** Sarkanais ābols un dzeltenie bumbieri nejaušās laukuma vietās.
 - **Bumbas:** Melni apļi ar sarkanu/dzeltenu daktu, kas kalpo kā šķēršļi.
+
+## F. Īss tehniskais plāns C++
+
+Spēli plānots izstrādāt programmēšanas valodā **C++**, izmantojot atbilstošas datu struktūras koordinātu glabāšanai un koda moduļus spēles loģikai.
+
+### Mainīgo plāns:
+- `int score`: Glabā pašreizējo spēlētāja punktu skaitu[cite: 3].
+- `bool isGameOver`: Loģiskais mainīgais, kas nosaka, vai spēle ir beigusies[cite: 3].
+- `std::vector<std::pair<int, int>> snakeBody`: Masīvs/vektors, kurā glabājas visu čūskas posmu koordinātas `(x, y)`.
+- `std::string currentDirection`: Glabā pašreizējo kustības virzienu (`"UP"`, `"DOWN"`, `"LEFT"`, `"RIGHT"`).
+
+### Pseidokods:
+
+```text
+if (isGameOver == true) return;
+
+moveSnakeHead(currentDirection);
+
+if (checkCollisionWithFood()) {
+    score += 10;
+    growSnake();
+    generateNewFood();
+} else if (checkCollisionWithBomb() || checkCollisionWithWall()) {
+    isGameOver = true;
+}
+```
+## G. MVP un darba plāns
+
+**MVP funkcijas:**
+- Kustība un vadība ar `WASD`.
+- Sarkano ābolu nejauša ģenerēšana un ēšana.
+- Čūskas augšana un `score` pieaugums.
+- Sadursmes ar sienu, ķermeni un bumbām (*Game Over*).
+- Spēles restartēšana ar `R`.
+
+**Posmi:**
+1. Logs, rāmis un čūskas kustība (*rezultāts: vadāms objekts ekrānā*).
+2. Astes loģika, āboli un punkti (*rezultāts: augoša čūska un skaitītājs*).
+3. Bumbas, sadursmes un restarts (*rezultāts: pilns MVP cikls*).
+
+## H. Pārbaudes plāns
+
+| Sākuma stāvoklis | Darbība | Sagaidāmais rezultāts |
+| :--- | :--- | :--- |
+| Spēle aktīva, kustība pa labi | Nospiests `W` | Virziens mainās uz augšu |
+| Galva blakus ābolam | Pārvieto uz ābolu | `score` +10, čūska pagarojas |
+| Tuvojoties sienai vai bumbai | Ietriecas sienā/bumbā | Aktivizējas *Game Over* |
+| *Game Over* ekrāns | Nospiests `R` | `score` atiestatās, spēle sākas no jauna |
+
+---
+
+## I. Avoti
+- [Snake (Wikipedia)](https://en.wikipedia.org/wiki/Snake_(video_game_genre))
+- [GeeksforGeeks — README.md](https://www.geeksforgeeks.org/git/what-is-readme-md-file/)
+- Makets: [`images/skice.png`](images/skice.png)
