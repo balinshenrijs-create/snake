@@ -2,8 +2,6 @@
 #include <cmath>
 #include "Player.hpp"
 
-      
-
 int main()
 {
     InitWindow(960, 600, "MyGame");
@@ -11,6 +9,7 @@ int main()
 
     Player player(80.0f, 80.0f);
     player.SetSpeed(300.0f);
+    player.LoadSprite("asets/player.jpg");
 
     while (!WindowShouldClose())
     {
